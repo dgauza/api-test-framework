@@ -1,5 +1,4 @@
-from modulefinder import packagePathMap
-from typing import cast
+from http import HTTPStatus
 import pytest
 import requests
 
@@ -48,29 +47,39 @@ def test_get_all_users():
     assert isinstance(users, list)
     assert len(users) > 0
 
+
 def test_get_users_by_username():
     # Arrange
     username = "Bret"
+    expected_user_id = 1
 
     # Act
     response = requests.get(
         f"{BASE_URL}/users",
-         params={"username": username},
+        params={"username": username},
         timeout=5
     )
 
     # Assert
-
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
 
     users = response.json()
 
     assert isinstance(users, list)
-    assert len(users) > 0
-    assert any(user["id"] == 1 for user in users)
+    assert users, "No users returned"
 
     for user in users:
+        assert isinstance(user, dict)
+        assert "id" in user
+        assert type(user["id"]) is int
         assert user["username"] == username
+
+    user_ids = [user["id"] for user in users]
+
+    assert expected_user_id in user_ids
+    assert len(user_ids) == len(set(user_ids)), (
+        "Duplicated user IDs detected"
+    )
 
 
 def test_create_user():
