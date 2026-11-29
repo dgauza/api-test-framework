@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-test-framework"
+version = "0.1.0"
+description = "Python API Test Automation Framework"
+requires-python = ">=3.15"
+
+dependencies = [
+    "requests",
+    "pytest"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v"
