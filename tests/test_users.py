@@ -4,6 +4,8 @@ import requests
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
 
+@pytest.mark.smoke
+@pytest.mark.regression
 def test_get_existing_user():
     # Arrange
     expected_user_id = 1
@@ -18,6 +20,7 @@ def test_get_existing_user():
     assert response.status_code == 200
     assert response.json()["id"] == expected_user_id
 
+@pytest.mark.regression
 def test_get_non_existing_user():
     # Arrange
     user_id = 99999
@@ -31,7 +34,7 @@ def test_get_non_existing_user():
     # Assert
     assert response.status_code == 404
 
-
+@pytest.mark.regression
 def test_get_all_users():
     # Arrange
     url = f"{BASE_URL}/users"
@@ -47,7 +50,7 @@ def test_get_all_users():
     assert isinstance(users, list)
     assert len(users) > 0
 
-
+@pytest.mark.regression
 def test_get_users_by_username():
     # Arrange
     username = "Bret"
@@ -81,7 +84,8 @@ def test_get_users_by_username():
         "Duplicated user IDs detected"
     )
 
-
+@pytest.mark.smoke
+@pytest.mark.regression
 def test_create_user():
     # Arrange
     payload = {
@@ -110,7 +114,7 @@ def test_create_user():
     assert type(user["id"]) is int
     assert user["id"] > 0
 
-
+@pytest.mark.regression
 def test_replace_user():
     # Arrange
     user_id = 1
@@ -139,7 +143,7 @@ def test_replace_user():
     for key, value in payload.items():
         assert user[key] == value
 
-
+@pytest.mark.regression
 @pytest.mark.skip(
     reason="JSONPlaceholder does not persist data changes"
 )
@@ -177,8 +181,8 @@ def test_replace_user_persistence():
 
     assert user["email"] == payload["email"]
 
-
-
+@pytest.mark.smoke
+@pytest.mark.regression
 def test_update_user_email():
     # Arrange
     user_id = 1
@@ -227,7 +231,8 @@ def test_update_user_email():
             )
 
 
-
+@pytest.mark.smoke
+@pytest.mark.regression
 def test_delete_user():
     # Arrange
     user_id = 1
@@ -242,7 +247,7 @@ def test_delete_user():
     assert response.status_code == 200
     assert response.json() == {}
 
-
+@pytest.mark.regression
 @pytest.mark.skip(
     reason="JSONPlaceholder does not persist data changes"
 )
@@ -275,7 +280,7 @@ def test_delete_user_persistence():
     # Assert after second GET
     assert get_response_after_delete.status_code == 404
 
-
+@pytest.mark.regression
 def test_get_users_by_non_existing_username():
     # Arrange
     username = "NonExistingUser123456"
@@ -296,7 +301,7 @@ def test_get_users_by_non_existing_username():
     assert isinstance(users, list)
     assert len(users) == 0
 
-
+@pytest.mark.regression
 def test_get_non_existing_endpoint():
     # Arrange
     url = f"{BASE_URL}/non-existing-endpoint"

@@ -18,4 +18,10 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v"
+addopts = "-v --strict-markers"
+xfail_strict = true
+
+markers = [
+    "smoke: critical functionality tests",
+    "regression: regression test suite"
+]
