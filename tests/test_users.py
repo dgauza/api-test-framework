@@ -2,22 +2,28 @@ from http import HTTPStatus
 
 import pytest
 
-
-def test_configuration(base_url):
-    print(f"\nEffective base URL: {base_url}")
-
-@pytest.mark.smoke
 @pytest.mark.regression
+@pytest.mark.parametrize(
+    "user_id",
+    [
+        pytest.param(1, marks=pytest.mark.smoke),
+        2,
+        3,
+        4,
+        5,
+        6
+    ]
+)
 def test_get_existing_user(
-        http_session, base_url, api_timeout
+        http_session, base_url, api_timeout, user_id
 ):
     response = http_session.get(
-        f"{base_url}/users/1",
+        f"{base_url}/users/{user_id}",
         timeout=api_timeout
     )
 
-    assert response.status_code == 200
-    assert response.json()["id"] == 1
+    assert response.status_code == HTTPStatus.OK
+    assert response.json()["id"] == user_id
 
 @pytest.mark.regression
 def test_get_non_existing_user(
