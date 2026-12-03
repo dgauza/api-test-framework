@@ -14,45 +14,27 @@ import pytest
         6
     ]
 )
-def test_get_existing_user(
-        http_session, base_url, api_timeout, user_id
-):
-    response = http_session.get(
-        f"{base_url}/users/{user_id}",
-        timeout=api_timeout
-    )
+def test_get_existing_user(api_client, user_id):
+    response = api_client.get(f"/users/{user_id}")
 
     assert response.status_code == HTTPStatus.OK
     assert response.json()["id"] == user_id
 
 @pytest.mark.regression
-def test_get_non_existing_user(
-        http_session, base_url, api_timeout
-):
+def test_get_non_existing_user(api_client):
     # Arrange
     user_id = 99999
 
     # Act
-    response = http_session.get(
-        f"{base_url}/users/{user_id}",
-        timeout=api_timeout
-    )
+    response = api_client.get(f"/users/{user_id}")
 
     # Assert
-    assert response.status_code == 404
+    assert response.status_code == HTTPStatus.NOT_FOUND
 
 @pytest.mark.regression
-def test_get_all_users(
-        http_session, base_url, api_timeout
-):
-    # Arrange
-    url = f"{base_url}/users"
-
+def test_get_all_users(api_client):
     # Act
-    response = http_session.get(
-        url,
-        timeout=api_timeout
-    )
+    response = api_client.get("/users")
 
     # Assert
     assert response.status_code == 200
@@ -63,18 +45,15 @@ def test_get_all_users(
     assert len(users) > 0
 
 @pytest.mark.regression
-def test_get_users_by_username(
-        http_session, base_url, api_timeout
-):
+def test_get_users_by_username(api_client):
     # Arrange
     username = "Bret"
     expected_user_id = 1
 
     # Act
-    response = http_session.get(
-        f"{base_url}/users",
-        params={"username": username},
-        timeout=api_timeout
+    response = api_client.get(
+        "/users",
+        params={"username": username}
     )
 
     # Assert
@@ -100,9 +79,7 @@ def test_get_users_by_username(
 
 @pytest.mark.smoke
 @pytest.mark.regression
-def test_create_user(
-        http_session, base_url, api_timeout
-):
+def test_create_user(api_client):
     # Arrange
     payload = {
         "name": "John Smith",
@@ -111,10 +88,9 @@ def test_create_user(
     }
 
     # Act
-    response = http_session.post(
-        f"{base_url}/users",
-        json=payload,
-        timeout=api_timeout
+    response = api_client.post(
+        "/users",
+        json=payload
     )
 
     # Assert
@@ -131,9 +107,7 @@ def test_create_user(
     assert user["id"] > 0
 
 @pytest.mark.regression
-def test_replace_user(
-        http_session, base_url, api_timeout
-):
+def test_replace_user(api_client):
     # Arrange
     user_id = 1
 
@@ -144,10 +118,9 @@ def test_replace_user(
     }
 
     # Act
-    response = http_session.put(
-        f"{base_url}/users/{user_id}",
-        json=payload,
-        timeout=api_timeout
+    response = api_client.put(
+        f"/users/{user_id}",
+        json=payload
     )
 
     # Assert
@@ -165,9 +138,7 @@ def test_replace_user(
 @pytest.mark.skip(
     reason="JSONPlaceholder does not persist data changes"
 )
-def test_replace_user_persistence(
-        http_session, base_url, api_timeout
-):
+def test_replace_user_persistence(api_client):
     # Arrange
     user_id = 1
 
@@ -177,22 +148,20 @@ def test_replace_user_persistence(
         "email": "michael@example.com"
     }
 
-    url = f"{base_url}/users/{user_id}"
+    url = f"/users/{user_id}"
 
     # Update user
-    put_response = http_session.put(
+    put_response = api_client.put(
         url,
-        json=payload,
-        timeout=api_timeout
+        json=payload
     )
 
 
     assert put_response.status_code == 200
 
     # Retrieve user
-    get_response = http_session.get(
-        url,
-        timeout=api_timeout
+    get_response = api_client.get(
+        url
     )
 
     assert get_response.status_code == 200
@@ -204,14 +173,12 @@ def test_replace_user_persistence(
 
 @pytest.mark.smoke
 @pytest.mark.regression
-def test_update_user_email(
-        http_session, base_url, api_timeout
-):
+def test_update_user_email(api_client):
     # Arrange
     user_id = 1
-    url = f"{base_url}/users/{user_id}"
+    url = f"/users/{user_id}"
 
-    original_response = http_session.get(url, timeout=api_timeout)
+    original_response = api_client.get(url)
 
     assert original_response.status_code == 200
 
@@ -227,10 +194,9 @@ def test_update_user_email(
     assert original_user["email"] != payload["email"]
 
     # Act
-    patch_response = http_session.patch(
+    patch_response = api_client.patch(
         url,
-        json=payload,
-        timeout=api_timeout
+        json=payload
     )
 
     # Assert
@@ -256,16 +222,13 @@ def test_update_user_email(
 
 @pytest.mark.smoke
 @pytest.mark.regression
-def test_delete_user(
-        http_session, base_url, api_timeout
-):
+def test_delete_user(api_client):
     # Arrange
     user_id = 1
 
     # Act
-    response = http_session.delete(
-        f"{base_url}/users/{user_id}",
-        timeout=api_timeout
+    response = api_client.delete(
+        f"/users/{user_id}"
     )
 
     # Assert
@@ -276,16 +239,14 @@ def test_delete_user(
 @pytest.mark.skip(
     reason="JSONPlaceholder does not persist data changes"
 )
-def test_delete_user_persistence(
-        http_session, base_url, api_timeout
-):
+def test_delete_user_persistence(api_client):
     # Arrange
     user_id = 1
-    url = f"{base_url}/users/{user_id}"
+    url = f"/users/{user_id}"
 
 
     # Act for first GET operation
-    get_response_before_delete = http_session.get(url, timeout=api_timeout)
+    get_response_before_delete = api_client.get(url)
 
     # Assert after first GET
     assert get_response_before_delete.status_code == 200
@@ -294,7 +255,7 @@ def test_delete_user_persistence(
 
 
     # Act for DELETE operation
-    delete_response = http_session.delete(url, timeout=api_timeout)
+    delete_response = api_client.delete(url)
 
     # Assert after first DELETE
     assert delete_response.status_code == 200
@@ -302,23 +263,20 @@ def test_delete_user_persistence(
 
 
     # Act for second GET operation
-    get_response_after_delete = http_session.get(url, timeout=api_timeout)
+    get_response_after_delete = api_client.get(url)
 
     # Assert after second GET
     assert get_response_after_delete.status_code == 404
 
 @pytest.mark.regression
-def test_get_users_by_non_existing_username(
-        http_session, base_url, api_timeout
-):
+def test_get_users_by_non_existing_username(api_client):
     # Arrange
     username = "NonExistingUser123456"
 
     # Act
-    response = http_session.get(
-        f"{base_url}/users",
-        params={"username": username},
-        timeout=api_timeout
+    response = api_client.get(
+        "/users",
+        params={"username": username}
     )
 
     # Assert
@@ -331,14 +289,13 @@ def test_get_users_by_non_existing_username(
     assert len(users) == 0
 
 @pytest.mark.regression
-def test_get_non_existing_endpoint(
-        http_session, base_url, api_timeout
-):
+def test_get_non_existing_endpoint(api_client):
     # Arrange
-    url = f"{base_url}/non-existing-endpoint"
+
+    url = "/non-existing-endpoint"
 
     # Act
-    response = http_session.get(url, timeout=api_timeout)
+    response = api_client.get(url)
 
     # Assert
     assert response.status_code == 404

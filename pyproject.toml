@@ -25,3 +25,7 @@ markers = [
     "smoke: critical functionality tests",
     "regression: regression test suite"
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["api_test_framework*"]

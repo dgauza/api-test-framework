@@ -3,6 +3,8 @@ import os
 import pytest
 import requests
 
+from api_test_framework.api_client import APIClient
+
 
 def pytest_addoption(parser):
     parser.addoption(
@@ -36,3 +38,11 @@ def base_url(pytestconfig):
 def http_session():
     with requests.Session() as session:
         yield session
+
+@pytest.fixture(scope="function")
+def api_client(http_session, base_url, api_timeout):
+    return APIClient(
+        session=http_session,
+        base_url=base_url,
+        timeout=api_timeout
+    )
