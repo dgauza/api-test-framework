@@ -103,3 +103,42 @@ def test_request_timeout(caplog):
     )
 
     assert "Error: Timeout" in caplog.text
+
+@pytest.mark.regression
+@pytest.mark.parametrize(
+    "client_method, expected_method",
+    [
+        ("put", "PUT"),
+        ("patch", "PATCH"),
+        ("delete", "DELETE")
+    ]
+)
+def test_http_method_delegation(
+        client_method, expected_method
+):
+    # Arrange
+    session = Mock(spec=requests.Session)
+
+    expected_response = Mock(spec=requests.Response)
+    expected_response.status_code = HTTPStatus.OK
+
+    session.request.return_value = expected_response
+
+    api_client = APIClient(
+        session=session,
+        base_url="https://example.com/",
+        timeout=5.0
+    )
+
+    # Act
+    method = getattr(api_client, client_method)
+    response = method("/users/1")
+
+    # Assert
+    session.request.assert_called_once_with(
+        expected_method,
+        "https://example.com/users/1",
+        timeout=5.0
+    )
+
+    assert response is expected_response
