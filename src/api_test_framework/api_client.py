@@ -1,4 +1,9 @@
+import logging
+from time import perf_counter
+
 import requests
+
+logger = logging.getLogger(__name__)
 
 
 class APIClient:
@@ -13,6 +18,7 @@ class APIClient:
         self._base_url = base_url.rstrip("/")
         self._timeout = timeout
 
+
     def request(
             self, method: str, endpoint: str, **kwargs
     ) -> requests.Response:
@@ -20,11 +26,42 @@ class APIClient:
 
         kwargs.setdefault("timeout", self._timeout)
 
-        return self._session.request(
-            method,
-            url,
-            **kwargs
+        logger.debug(
+            "Sending HTTP request: %s",
+            method
         )
+
+        start_time = perf_counter()
+
+        try:
+            response = self._session.request(
+                method,
+                url,
+                **kwargs
+            )
+
+        except requests.exceptions.RequestException as error:
+            duration_ms = (perf_counter() - start_time) * 1000
+
+            logger.error(
+                "HTTP %s | Error: %s | Duration: %.2f ms",
+                method,
+                type(error).__name__,
+                duration_ms
+            )
+
+            raise
+
+        duration_ms = (perf_counter() - start_time) * 1000
+
+        logger.info(
+            "HTTP %s | Status: %s | Duration: %.2f ms",
+            method,
+            response.status_code,
+            duration_ms
+        )
+
+        return response
 
     def get(self, endpoint: str, **kwargs):
         return self.request("GET", endpoint, **kwargs)
