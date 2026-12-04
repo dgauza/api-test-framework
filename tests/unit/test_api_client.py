@@ -153,7 +153,7 @@ def test_http_method_delegation(
     ],
     ids=["basic_auth", "api_key", "bearer"],
 )
-def test_api_client_sends_bearer_token(request_kwargs):
+def test_api_client_forwards_auth_arguments(request_kwargs):
     session = Mock(spec=requests.Session)
     response = Mock(spec=requests.Response)
     response.status_code = HTTPStatus.OK
