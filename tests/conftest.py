@@ -2,8 +2,10 @@ import os
 
 import pytest
 import requests
+import json
 
 from api_test_framework.api_client import APIClient
+from pathlib import Path
 
 
 def pytest_addoption(parser):
@@ -46,3 +48,25 @@ def api_client(http_session, base_url, api_timeout):
         base_url=base_url,
         timeout=api_timeout
     )
+
+@pytest.fixture(scope="function")
+def create_user_payload():
+    file_path = (
+            Path(__file__).resolve().parent
+            / "data"
+            / "create_user.json"
+    )
+
+    with file_path.open(encoding="utf-8") as file:
+        return json.load(file)
+
+@pytest.fixture(scope="session")
+def create_user_response_schema():
+    file_path = (
+            Path(__file__).resolve().parent
+            / "schemas"
+            / "create_user_response.json"
+    )
+
+    with file_path.open(encoding="utf-8") as file:
+        return json.load(file)

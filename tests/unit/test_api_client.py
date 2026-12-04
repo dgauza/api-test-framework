@@ -142,3 +142,28 @@ def test_http_method_delegation(
     )
 
     assert response is expected_response
+
+@pytest.mark.regression
+def test_api_client_sends_bearer_token():
+    session = Mock(spec=requests.Session)
+    response = Mock(spec=requests.Response)
+    response.status_code = HTTPStatus.OK
+    session.request.return_value = response
+
+    client = APIClient(
+        session=session,
+        base_url="https://api.example.com",
+        timeout=5.0,
+    )
+
+    client.get(
+        "/users/1",
+        headers={"Authorization": "Bearer test-token"},
+    )
+
+    session.request.assert_called_once_with(
+        "GET",
+        "https://api.example.com/users/1",
+        headers={"Authorization": "Bearer test-token"},
+        timeout=5.0,
+    )

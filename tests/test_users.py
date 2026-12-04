@@ -1,5 +1,5 @@
 from http import HTTPStatus
-
+from jsonschema import validate
 import pytest
 
 @pytest.mark.regression
@@ -79,13 +79,13 @@ def test_get_users_by_username(api_client):
 
 @pytest.mark.smoke
 @pytest.mark.regression
-def test_create_user(api_client):
+def test_create_user(
+        api_client,
+        create_user_payload,
+        create_user_response_schema
+):
     # Arrange
-    payload = {
-        "name": "John Smith",
-        "username": "JohnS",
-        "email": "john@example.com"
-    }
+    payload = create_user_payload
 
     # Act
     response = api_client.post(
@@ -94,17 +94,21 @@ def test_create_user(api_client):
     )
 
     # Assert
-    assert response.status_code == 201
+    assert response.status_code == HTTPStatus.CREATED
 
     user = response.json()
 
-    assert isinstance(user, dict)
+    validate(
+        instance=user,
+        schema=create_user_response_schema
+    )
 
     for key, value in payload.items():
-        assert user[key] == value, f"Incorrect value for field: {key}"
+        assert user[key] == value, (
+            f"Incorrect value for field: {key}"
+        )
 
     assert type(user["id"]) is int
-    assert user["id"] > 0
 
 @pytest.mark.regression
 def test_replace_user(api_client):
