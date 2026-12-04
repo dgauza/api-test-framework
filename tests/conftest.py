@@ -60,6 +60,17 @@ def create_user_payload():
     with file_path.open(encoding="utf-8") as file:
         return json.load(file)
 
+@pytest.fixture(scope="function")
+def user_payload_factory(faker):
+    def build(**overrides):
+        payload = {
+            "name": faker.name(),
+            "username": faker.user_name(),
+            "email": faker.email(),
+        }
+        return {**payload, **overrides}
+    return build
+
 @pytest.fixture(scope="session")
 def create_user_response_schema():
     file_path = (

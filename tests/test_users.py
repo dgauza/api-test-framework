@@ -79,13 +79,25 @@ def test_get_users_by_username(api_client):
 
 @pytest.mark.smoke
 @pytest.mark.regression
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        pytest.param({}, id="generated"),
+        pytest.param({"email": "qa@example.com"}, id="custom_email"),
+    ],
+)
 def test_create_user(
         api_client,
-        create_user_payload,
-        create_user_response_schema
+        user_payload_factory,
+        create_user_response_schema,
+        overrides
 ):
     # Arrange
-    payload = create_user_payload
+    payload = user_payload_factory(**overrides)
+
+    for field, expected_value in overrides.items():
+        assert payload[field] == expected_value
+
 
     # Act
     response = api_client.post(

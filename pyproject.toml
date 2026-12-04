@@ -12,7 +12,8 @@ dependencies = [
     "requests",
     "pytest",
     "jsonschema",
-    "pytest-cov"
+    "pytest-cov",
+    "faker"
 ]
 
 [tool.pytest.ini_options]

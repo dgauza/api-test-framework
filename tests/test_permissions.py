@@ -43,7 +43,7 @@ def permissions_client():
 
 @pytest.mark.regression
 @pytest.mark.parametrize(
-    "header_value, expected_status",
+    "headers, expected_status",
     [
         ({}, HTTPStatus.UNAUTHORIZED),
         ({"Authorization": "Bearer unknown"}, HTTPStatus.UNAUTHORIZED),
@@ -52,11 +52,11 @@ def permissions_client():
     ],
     ids=["no_header", "unknown_token", "reader", "admin"],
 )
-def test_local_server_authentication(permissions_client, header_value, expected_status):
+def test_local_server_authentication(permissions_client, headers, expected_status):
 
     response = permissions_client.get(
         "/admin",
-        headers=header_value
+        headers=headers
     )
 
     assert response.status_code == expected_status
