@@ -10,11 +10,20 @@ import pytest
 import requests
 
 from api_test_framework.api_client import APIClient
+from testcontainers.community.postgres import PostgresContainer
 
+
+@pytest.fixture(scope="module")
+def postgres_dsn():
+    if os.getenv("RUN_CONTAINER_TESTS") != "1":
+        pytest.skip("Set RUN_CONTAINER_TESTS=1 to run container tests")
+
+    with PostgresContainer("postgres:17", driver=None) as postgres:
+        yield postgres.get_connection_url()
 
 @pytest.fixture
-def postgres_api():
-    dsn = os.getenv("TEST_POSTGRES_DSN")
+def postgres_api(postgres_dsn):
+    dsn = postgres_dsn
     if not dsn:
         pytest.skip("Set TEST_POSTGRES_DSN to run the PostgreSQL test")
 

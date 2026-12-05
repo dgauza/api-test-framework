@@ -14,7 +14,8 @@ dependencies = [
     "jsonschema",
     "pytest-cov",
     "faker",
-    "psycopg[binary]"
+    "psycopg[binary]",
+    "testcontainers[postgres]"
 ]
 
 [tool.pytest.ini_options]

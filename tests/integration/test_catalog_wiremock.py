@@ -5,7 +5,7 @@ import pytest
 
 from api_test_framework.api_client import APIClient
 
-
+@pytest.mark.regression
 @pytest.mark.parametrize(
     "path, expected_status, expected_body",
     [
