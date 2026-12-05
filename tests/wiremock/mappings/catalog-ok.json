@@ -1,0 +1,8 @@
+{
+  "request": {"method": "GET", "urlPath": "/catalog/items/42"},
+  "response": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json"},
+    "jsonBody": {"id": 42, "name": "Keyboard"}
+  }
+}

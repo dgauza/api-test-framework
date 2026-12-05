@@ -1,6 +1,5 @@
 import json
 import os
-from copy import deepcopy
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
@@ -65,9 +64,9 @@ def test_create_user_persists_in_postgres(postgres_api, user_payload_factory):
 
     # Arrange
     client, dsn = postgres_api
-    payload = user_payload_factory()
-    payload["email"] = f"lesson18-{uuid4().hex}@example.com"
-    expected_payload = deepcopy(payload)
+    overrides = {"email": f"lesson18-{uuid4().hex}@example.com"}
+    payload = user_payload_factory(**overrides)
+    expected_payload = payload.copy()
 
     try:
         # Act
