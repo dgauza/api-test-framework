@@ -15,7 +15,10 @@ dependencies = [
     "pytest-cov",
     "faker",
     "psycopg[binary]",
-    "testcontainers[postgres]"
+    "testcontainers[postgres]",
+    "httpx",
+    "respx",
+    "pytest-asyncio"
 ]
 
 [tool.pytest.ini_options]

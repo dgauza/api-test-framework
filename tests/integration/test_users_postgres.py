@@ -24,8 +24,6 @@ def postgres_dsn():
 @pytest.fixture
 def postgres_api(postgres_dsn):
     dsn = postgres_dsn
-    if not dsn:
-        pytest.skip("Set TEST_POSTGRES_DSN to run the PostgreSQL test")
 
     with psycopg.connect(dsn) as db:
         db.execute("""
