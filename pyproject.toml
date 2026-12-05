@@ -29,6 +29,7 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --strict-markers"
 xfail_strict = true
+asyncio_default_fixture_loop_scope = "function"
 
 log_cli = false
 log_cli_level = "INFO"
