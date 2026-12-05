@@ -18,7 +18,8 @@ dependencies = [
     "testcontainers[postgres]",
     "httpx",
     "respx",
-    "pytest-asyncio"
+    "pytest-asyncio",
+    "pytest-xdist"
 ]
 
 [tool.pytest.ini_options]
