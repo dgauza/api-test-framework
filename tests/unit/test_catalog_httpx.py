@@ -31,5 +31,7 @@ async def test_catalog_responses(respx_mock):
 
     assert ok.status_code == HTTPStatus.OK
     assert unavailable.status_code == HTTPStatus.SERVICE_UNAVAILABLE
+    assert ok.json() == {"id": 42, "name": "Keyboard"}
+    assert unavailable.json() == {"error": "catalog unavailable"}
     assert catalog_ok.call_count == 1
     assert catalog_unavailable.call_count == 1
