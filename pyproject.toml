@@ -13,7 +13,8 @@ dependencies = [
     "pytest",
     "jsonschema",
     "pytest-cov",
-    "faker"
+    "faker",
+    "psycopg[binary]"
 ]
 
 [tool.pytest.ini_options]
