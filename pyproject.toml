@@ -19,11 +19,15 @@ dependencies = [
     "httpx",
     "respx",
     "pytest-asyncio",
-    "pytest-xdist"
+    "pytest-xdist",
+    "fastapi",
+    "pydantic",
+    "schemathesis",
+    "hypothesis"
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "course"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
