@@ -1,9 +1,9 @@
 import asyncio
 from http import HTTPStatus
 
+import allure
 import httpx
 import pytest
-import allure
 
 
 @pytest.mark.regression
