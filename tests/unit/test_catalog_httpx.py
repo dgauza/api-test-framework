@@ -32,19 +32,19 @@ async def test_catalog_responses(respx_mock):
 
     for response in (ok, unavailable):
         request = response.request
-    request_line = f"{request.method} {request.url.path}"
+        request_line = f"{request.method} {request.url.path}"
 
-    with allure.step(request_line):
-        allure.attach(
-            request_line,
-            name="Request",
-            attachment_type=allure.attachment_type.TEXT,
-        )
-        allure.attach(
-            response.text,
-            name=f"Response HTTP {response.status_code}",
-            attachment_type=allure.attachment_type.JSON,
-        )
+        with allure.step(request_line):
+            allure.attach(
+                request_line,
+                name="Request",
+                attachment_type=allure.attachment_type.TEXT,
+            )
+            allure.attach(
+                response.text,
+                name=f"Response HTTP {response.status_code}",
+                attachment_type=allure.attachment_type.JSON,
+            )
 
     assert ok.status_code == HTTPStatus.OK
     assert unavailable.status_code == HTTPStatus.SERVICE_UNAVAILABLE
