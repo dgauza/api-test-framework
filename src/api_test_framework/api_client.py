@@ -1,5 +1,6 @@
 import logging
 from time import perf_counter
+from typing import Any
 
 import requests
 
@@ -13,14 +14,14 @@ class APIClient:
             session: requests.Session,
             base_url: str,
             timeout: float
-    ):
+    ) -> None:
         self._session = session
         self._base_url = base_url.rstrip("/")
         self._timeout = timeout
 
 
     def request(
-            self, method: str, endpoint: str, **kwargs
+            self, method: str, endpoint: str, **kwargs: Any
     ) -> requests.Response:
         url = f"{self._base_url}/{endpoint.lstrip('/')}"
 
@@ -63,17 +64,17 @@ class APIClient:
 
         return response
 
-    def get(self, endpoint: str, **kwargs):
+    def get(self, endpoint: str, **kwargs: Any) -> requests.Response:
         return self.request("GET", endpoint, **kwargs)
 
-    def post(self, endpoint: str, **kwargs):
+    def post(self, endpoint: str, **kwargs: Any) -> requests.Response:
         return self.request("POST", endpoint, **kwargs)
 
-    def put(self, endpoint: str, **kwargs):
+    def put(self, endpoint: str, **kwargs: Any) -> requests.Response:
         return self.request("PUT", endpoint, **kwargs)
 
-    def patch(self, endpoint: str, **kwargs):
+    def patch(self, endpoint: str, **kwargs: Any) -> requests.Response:
         return self.request("PATCH", endpoint, **kwargs)
 
-    def delete(self, endpoint: str, **kwargs):
+    def delete(self, endpoint: str, **kwargs: Any) -> requests.Response:
         return self.request("DELETE", endpoint, **kwargs)

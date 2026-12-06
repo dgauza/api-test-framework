@@ -9,7 +9,7 @@ description = "Python API Test Automation Framework"
 requires-python = ">=3.15"
 
 dependencies = [
-    "requests",
+    "requests>=2.34",
     "pytest",
     "jsonschema",
     "pytest-cov",
@@ -24,7 +24,9 @@ dependencies = [
     "pydantic",
     "schemathesis",
     "hypothesis",
-    "allure-pytest"
+    "allure-pytest",
+    "ruff",
+    "mypy"
 ]
 
 [tool.pytest.ini_options]
@@ -60,3 +62,9 @@ source = ["api_test_framework"]
 [tool.coverage.report]
 show_missing = true
 precision = 2
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.mypy]
+disallow_untyped_defs = true
