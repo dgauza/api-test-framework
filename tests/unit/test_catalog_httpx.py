@@ -3,6 +3,7 @@ from http import HTTPStatus
 
 import httpx
 import pytest
+import allure
 
 
 @pytest.mark.regression
@@ -27,6 +28,22 @@ async def test_catalog_responses(respx_mock):
         ok, unavailable = await asyncio.gather(
             client.get("/catalog/items/42"),
             client.get("/catalog/items/43"),
+        )
+
+    for response in (ok, unavailable):
+        request = response.request
+    request_line = f"{request.method} {request.url.path}"
+
+    with allure.step(request_line):
+        allure.attach(
+            request_line,
+            name="Request",
+            attachment_type=allure.attachment_type.TEXT,
+        )
+        allure.attach(
+            response.text,
+            name=f"Response HTTP {response.status_code}",
+            attachment_type=allure.attachment_type.JSON,
         )
 
     assert ok.status_code == HTTPStatus.OK

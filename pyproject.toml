@@ -23,11 +23,12 @@ dependencies = [
     "fastapi",
     "pydantic",
     "schemathesis",
-    "hypothesis"
+    "hypothesis",
+    "allure-pytest"
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "course"]
+testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
