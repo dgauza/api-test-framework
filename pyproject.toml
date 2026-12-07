@@ -68,3 +68,6 @@ extend-select = ["I"]
 
 [tool.mypy]
 disallow_untyped_defs = true
+
+[project.optional-dependencies]
+performance = ["locust"]
